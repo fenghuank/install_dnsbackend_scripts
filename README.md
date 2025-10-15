@@ -36,25 +36,16 @@
 
 ### 完整安装流程
 
-#### 步骤1: 上传安装包到服务器
-
-将整个`install_dnsbackend_scripts`目录上传到服务器的`/data`目录：
+#### 步骤1: git 克隆将整个`install_dnsbackend_scripts`目录上传到服务器的`/data`目录中：
 
 ```bash
 # 使用scp上传
-scp -r install_dnsbackend_scripts/ root@your-server-ip:/data/
-
-# 或使用rsync
-rsync -avz install_dnsbackend_scripts/ root@your-server-ip:/data/install_dnsbackend_scripts/
+sudo mkdir /data
+cd /data
+sudo git clone https://gitee.com/waizxw/install_dnsbackend_scripts.git
 ```
 
-#### 步骤2: 登录服务器
-
-```bash
-ssh root@your-server-ip
-```
-
-#### 步骤3: 安装数据库（MySQL + Redis）
+#### 步骤2: 安装数据库（MySQL + Redis）
 
 ```bash
 cd /data/install_dnsbackend_scripts
