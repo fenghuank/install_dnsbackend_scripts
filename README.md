@@ -39,7 +39,6 @@
 #### 步骤1: git 克隆将整个`install_dnsbackend_scripts`目录上传到服务器的`/data`目录中：
 
 ```bash
-# 使用scp上传
 sudo mkdir /data
 cd /data
 sudo git clone https://gitee.com/waizxw/install_dnsbackend_scripts.git
@@ -63,7 +62,7 @@ sudo ./01_install_database.sh
 
 **预计时间**: 3-5分钟
 
-#### 步骤4: 安装DNS后台服务（BIND9 + SmartDNS + DNS Backend）
+#### 步骤3: 安装DNS后台服务（BIND9 + SmartDNS + DNS Backend）
 
 ```bash
 cd /data/install_dnsbackend_scripts
@@ -82,7 +81,7 @@ sudo ./02_install_dnsbackend.sh
 
 **预计时间**: 2-3分钟
 
-#### 步骤5: 访问管理后台
+#### 步骤4: 访问管理后台
 
 安装完成后，通过浏览器访问：
 
