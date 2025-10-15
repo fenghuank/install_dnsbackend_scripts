@@ -49,6 +49,7 @@ sudo git clone https://gitee.com/waizxw/install_dnsbackend_scripts.git
 
 ```bash
 cd /data/install_dnsbackend_scripts
+sudo chmod +x 01_install_database.sh
 sudo ./01_install_database.sh
 ```
 
@@ -67,6 +68,7 @@ sudo ./01_install_database.sh
 
 ```bash
 cd /data/install_dnsbackend_scripts
+sudo chmod +x 01_install_database.sh
 sudo ./02_install_dnsbackend.sh
 ```
 
