@@ -476,7 +476,7 @@ sudo iptables -L -n | grep 3000
 ## 📞 技术支持
 
 - **邮箱**: zxw@xxjsjl.cn
-- **项目地址**: http://192.168.12.11/admin/dnscloude.git
+- **项目地址**: https://gitee.com/waizxw/dnscloude.git
 
 ## 📄 许可证
 
