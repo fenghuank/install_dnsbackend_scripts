@@ -321,7 +321,7 @@ curl http://localhost:3000/api/health
 
 ## 🔒 安全建议
 
-### 修改MySQL root密码
+### 修改MySQL root密码，注意部署完成后，如果你修改了数据库用户名和密码，那么需要对应的修改configs/config.yaml 中的连接信息和后端dnsbackend.service中启动检查mysql连接的配置信息，否则后端将无法启动
 ```bash
 mysql -uroot -p123456
 ALTER USER 'root'@'localhost' IDENTIFIED BY 'your-new-password';
@@ -329,7 +329,7 @@ ALTER USER 'root'@'%' IDENTIFIED BY 'your-new-password';
 FLUSH PRIVILEGES;
 ```
 
-### 修改Redis密码
+### 修改Redis密码，注意部署完成后，如果你修改了redis用户名和密码，那么需要对应的修改configs/config.yaml 中的连接信息和后端dnsbackend.service中启动检查redis连接的配置信息，否则后端将无法启动
 ```bash
 # 编辑Redis配置文件
 sudo vim /etc/redis/redis.conf
