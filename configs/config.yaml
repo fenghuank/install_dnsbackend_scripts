@@ -1,0 +1,89 @@
+# DNS管理后端配置文件
+server:
+  host: "0.0.0.0"
+  port: 3000
+  mode: "debug"  # debug, release, test
+
+database:
+  host: "localhost"
+  port: 3306
+  username: "root"
+  password: "123456"
+  database: "dnscloude"
+  charset: "utf8mb4"
+  parse_time: true
+  loc: "Local"
+  max_idle_conns: 10
+  max_open_conns: 100
+  conn_max_lifetime: 3600
+
+redis:
+  host: "localhost"
+  port: 6379
+  password: "123456"
+  database: 0
+  pool_size: 10
+  min_idle_conns: 5
+
+jwt:
+  secret: "dns-management-jwt-secret-key-2024"
+  expires_hours: 24
+
+log:
+  level: "info"
+  format: "json"
+  output: "stdout"
+
+# 告警引擎配置（简化版）
+alert:
+  enabled: true                    # 是否启用告警引擎
+  evaluation_interval: 60          # 规则评估间隔(秒)
+  metrics_collection_interval: 60  # 指标采集间隔(秒) - 简化为60秒
+  notification_process_interval: 10 # 通知处理间隔(秒)
+  auto_start: true                 # 系统启动时自动启动告警引擎
+
+  # 数据保留配置
+  retention:
+    metric_data_days: 1            # 指标数据保留天数 (24小时)
+    alert_history_days: 90         # 告警历史保留天数
+    notification_logs_days: 30     # 通知日志保留天数
+    cleanup_interval_hours: 12     # 数据清理间隔(小时) - 改为12小时
+
+  # 通知配置
+  notification:
+    max_retry_count: 3             # 通知发送最大重试次数
+    retry_interval: 300            # 重试间隔(秒)
+    batch_size: 50                 # 批量处理通知数量
+
+# 监控配置（简化版 - 使用MySQL存储）
+monitor:
+  # DNS监控配置
+  dns:
+    enabled: true                  # 是否启用DNS监控
+    collection_interval: 60        # 采集间隔(秒)
+    retention_hours: 12            # 数据保留时间(小时)
+
+  # 系统监控配置
+  system:
+    enabled: true                  # 是否启用系统监控
+    collection_interval: 60        # 采集间隔(秒)
+    retention_hours: 12            # 数据保留时间(小时)
+
+  # 数据清理配置
+  cleanup:
+    enabled: true                  # 是否启用自动清理
+    interval_hours: 12             # 清理间隔(小时)
+
+# DNS监控配置
+dns_monitor:
+  tcpdump:
+    auto_start: true               # 系统启动时是否自动启动tcpdump监控
+    interface: "any"               # 监听网络接口
+    capture_filter: "port 53"      # tcpdump捕获过滤器
+    buffer_size: 1000              # 查询缓冲区大小
+
+  data_watcher:
+    auto_start: true               # 系统启动时自动启动数据监测服务
+    sync_interval: 30              # 同步检查间隔(秒)
+    full_sync_interval: 3600       # 全量同步间隔(秒)
+    consistency_check_interval: 1800 # 一致性检查间隔(秒)
