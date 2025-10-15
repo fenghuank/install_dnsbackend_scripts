@@ -34,8 +34,8 @@ KillSignal=SIGTERM
 TimeoutStopSec=30
 
 # 日志配置
-StandardOutput=journal
-StandardError=journal
+StandardOutput=append:/data/install_dnsbackend_scripts/logs/dnsbackend.log
+StandardError=append:/data/install_dnsbackend_scripts/logs/dnsbackend-error.log
 SyslogIdentifier=dnsbackend
 
 # 安全配置
